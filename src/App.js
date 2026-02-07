@@ -70,7 +70,8 @@ export default function ContentHub() {
     ].join("\n");
 
     try {
-      const response = await fetch("https://api.anthropic.com/v1/messages", {
+      // THIS IS THE KEY CHANGE: calls YOUR Netlify function instead of Anthropic directly
+      const response = await fetch("/.netlify/functions/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
